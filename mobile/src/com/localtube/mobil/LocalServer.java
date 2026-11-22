@@ -510,7 +510,7 @@ public final class LocalServer {
                 + "<rsp stat=\"ok\">\n<list>\n<widget id=\"LOCALTUBETV\">\n"
                 + "    <title>OrsayTube TV</title>\n"
                 + "    <compression size=\"" + size + "\" type=\"zip\" />\n"
-                + "    <description>OrsayTube TV - yerel ag YouTube oynaticisi</description>\n"
+                + "    <description>OrsayTube TV - YouTube player for your local network</description>\n"
                 + "    <download>http://" + host + "/LOCALTUBETV.zip</download>\n"
                 + "</widget>\n</list>\n</rsp>\n";
     }

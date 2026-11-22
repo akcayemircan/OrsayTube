@@ -1,87 +1,44 @@
 # OrsayTube
 
-**Telefonunuzdaki yerel sunucu üzerinden YouTube oynatan mobil + TV uygulaması paketi.**
-Samsung Orsay (2011–2015, D/E/F/H serisi) Smart TV'ler, Android TV kutuları ve telefon için.
+[Türkçe](docs/tr/README.md)
 
-> OrsayTube v4.6, önceki sürümün **aynı kodu** ile derlenmiştir: logo yenilenmiş,
-> uygulamanın adı OrsayTube olmuştur.
-> İşlevsel hiçbir değişiklik yoktur; aynı imzayla derlendiği için eski sürümün
-> **üzerine kurulur** (versionCode 48), verileriniz korunur.
+OrsayTube plays YouTube on a Samsung Orsay TV, an Android TV device, or a TV browser. The Android phone app runs the server, and the TV connects to it over your home network.
 
-```
-   ┌────────────────────┐      yerel ağ (MP4)     ┌───────────────────────────┐
-   │  TV                │ ◄──────────────────────  │  Telefon (OrsayTube Mobil)│
-   │  · Samsung widget  │                          │  · gömülü HTTP sunucusu  │
-   │  · Android TV APK  │                          │  · NewPipe motoru        │
-   │  · TV tarayıcısı   │                          │  · 720p MP4 zenginleştirme│
-   └────────────────────┘                          └───────────────────────────┘
-```
+## Download
 
-## İndirme (Releases)
+Get the files from the [latest release](../../releases/latest).
 
-| Dosya | Ne işe yarar |
-|---|---|
-| `OrsayTube-Mobil-v4.6.apk` | Telefona kurulacak ana uygulama (sunucu) |
-| `OrsayTube-TV-1.3.apk` | Android TV kutuları için istemci |
-| `OrsayTube-TV-Kurulum-Paketi-v1.4.zip` | Samsung Orsay widget kurulum paketi (PC'li yol) |
-| `OrsayTube-Mobil-v4.6-Tam-Paket.zip` | Her şey (kaynak kod + dokümanlar + APK'lar) |
+| File | Use |
+| --- | --- |
+| Mobile APK | Runs the server on an Android phone |
+| Android TV APK | Connects your Android TV or Google TV to the phone |
+| Samsung Orsay setup ZIP | Installs the widget through Smart Hub's `develop` account |
+| Full package ZIP | Contains the APKs, widget setup, source, and documentation |
 
-→ [Releases sayfasından indirin](../../releases)
+## Get started
 
-## Hızlı kurulum
+1. Install the mobile APK and open OrsayTube. Put the phone and TV on the same network.
+2. On Android TV, install the TV APK and open it. Enter the phone's server address manually if discovery fails.
+3. In a TV browser, open the address shown on the phone, for example `http://192.168.1.5:8080`.
+4. For the Samsung Orsay widget, follow the Smart Hub setup in the [installation guide](INSTALL.md).
 
-1. **Telefon:** `OrsayTube-Mobil-v4.6.apk`'yı kurun (eski sürüm kuruluysa üstüne kurulur).
-2. **Samsung Orsay TV (2012–2015):** iki yol —
-   - **Telefondan:** TV'de Smart Hub → `develop` hesabı → Sunucu IP = telefon IP'niz →
-     "Kullanıcı uygulamalarını senkronla". (Telefon sunucusu widgetlist.xml + widget zip'ini
-     kendisi sunar.)
-   - **PC'den:** `OrsayTube-TV-Kurulum-Paketi-v1.4.zip`'i açın, içindeki
-     `widgetlist-olustur.bat`'ı çalıştırıp SammyGO benzeri kurucuyla senkronlayın.
-3. **Android TV:** `OrsayTube-TV-1.3.apk`'yı kurun; uygulama telefonda açık sunucuyu bulur.
+v4.6 updates the app icons and display name. The mobile APK uses the same signing key, so you can install it over the previous version and keep your data.
 
-Ayrıntılar: `KURULUM-OKU.txt` (paketin içinde).
+## How it works
 
-## Özellikler (v4.6)
+The phone handles search and stream resolution using NewPipe Extractor. The TV connects to the phone's local server. The TV player prefers MP4 and can offer up to 720p when a suitable stream is available. Its interface supports remote-control navigation on older TV browsers.
 
-- **720p MP4 TV'de:** YouTube'un imzalı WEB_EMBEDDED akışları sunucuda çözülür (Rhino JS
-  motoru gömülü) → TV tarayıcısında 720p'ye kadar MP4.
-- **Kumanda dostu 10-foot TV arayüzü:** eski WebKit güvenli kaydırma/odaklama.
-- **Widget (Orsay) + Android TV + TV tarayıcısı + telefon PWA** — dört istemci, tek sunucu.
-- **Tüm trafik yerel ağda:** YouTube'a istekler telefonun kendi IP'sinden gider.
+## Source and builds
 
-## Depo yapısı
+- [mobile/](mobile/) contains the Android phone app, web interface, bundled TV APK and widget, and Java dependencies.
+- [samsung-widget/](samsung-widget/) contains the Samsung Orsay widget source.
+- [extractor-patch/](extractor-patch/) documents the changes to the bundled extractor.
+- [scripts/](scripts/) contains the build scripts.
 
-```
-OrsayTube/
-├── kaynak/          Mobil APK kaynağı (Java + web arayüzü + gömülü TV APK/widget)
-│   ├── src/com/localtube/mobil/   LocalServer, Resolver, Npe (motor köprüsü), ...
-│   ├── assets/www/                TV arayüzü (tv.js/tv.css) + widget paketi
-│   ├── res/ mipmap-*/             launcher ikonları (noktasız yeni logo)
-│   ├── libs/                      gömülü motor (NewPipe Extractor + Rhino + ...)
-│   └── keystore/                  imzalama anahtarı (APK güncellemeleri için)
-├── samsung-widget/  Orsay widget kaynağı (config.xml + ikonlar + arayüz)
-├── motor-yamasi/    YoutubeStreamExtractor dayanıklılık yaması
-├── derle/           derleme betikleri (aapt2 + javac + d8 + apksigner)
-├── KURULUM-OKU.txt  kurulum ve sorun giderme rehberi
-└── LICENSE-NOTICE.txt
-```
+The mobile build uses JDK 21, Android build tools 34 or newer, Android platform 33, and R8. Set `SDK`, `JDK`, and `R8` to match the paths expected by [the build script](scripts/build_apk_orsaytube.sh), then run it from the repository. The [Android TV build script](scripts/build_apk_tv_orsaytube.sh) also needs a separate TV source tree, set through `TVAPK_SRC`. Run [the widget builder](scripts/build_widget.py) to generate the widget package and PC setup files.
 
-## Derleme
+The Android package ID, widget ID, and TV download paths are used by existing installations. See the [installation guide](INSTALL.md) for the TV download URL.
 
-Gerekenler: JDK 21, Android build-tools 34+, platform-33.
-`derle/build_apk_orsaytube.sh` mobil APK'yı, `derle/build_apk_tv_orsaytube.sh` TV APK'yı,
-`derle/build_widget.py` widget zip'ini üretir. İmza: `kaynak/keystore/localtube.keystore`.
+## Credits
 
-> **Not — teknik tanımlayıcılar:** Paket adı (`com.localtube.mobil`), Samsung widget
-> kimliği (`LOCALTUBETV`) ve TV indirme uç adları gibi bazı iç tanımlayıcılar, eski
-> kurulumların **üzerine güncelleme** yapılabilmesi ve TV'deki mevcut kurulumlarla
-> uyum için bilinçli olarak korunmuştur. Bunlar kullanıcı arayüzünde görünmez.
-
-## Krediler
-
-- [diekaiju/localtube](https://github.com/diekaiju/localtube) (GPLv3) — mimari ilham
-- [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor) (GPLv3) — gömülü motor
-- Bağımlılıklar: jsoup, Rhino, nanojson, protobuf-javalite
-
----
-OrsayTube © 2026 Emircan56 — GPLv3 ruhuyla, yerel ağda.
+The phone server and WebView architecture draw on [diekaiju/localtube](https://github.com/diekaiju/localtube). Search and stream resolution use [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor). See the [third-party notices](LICENSE-NOTICE.txt) for details.

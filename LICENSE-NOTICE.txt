@@ -1,47 +1,29 @@
-ORSAYTUBE MOBİL — SÜRÜM 3.0
-============================
+OrsayTube Mobile - Third-Party Notices
+=====================================
 
-Bu uygulama, aşağıdaki açık kaynak projelerinin sistemlerini
-kullanarak hazırlanmıştır:
+diekaiju/localtube (GPLv3)
+https://github.com/diekaiju/localtube
 
-  diekaiju/localtube  (GPLv3)
-  https://github.com/diekaiju/localtube
-  - Yerel HTTP sunucusu + WebView mimarisi (LocalHttpServer,
-    ServerService, ön plan servis yaklaşımı)
-  - Video akış vekilinin istemci-eşleşmeli User-Agent yöntemi
-    (googlevideo URL'sindeki c= parametresine göre UA seçimi)
-  - "YouTube deneyimini kendin barındır" fikri
-  - localtube, motor olarak bir NewPipeExtractor forkunu gömülü
-    kullanır; v3.0 aynı sistemi uygular
+The project draws on localtube's local HTTP server and WebView
+architecture, foreground service approach, and use of a client-matched
+User-Agent for video proxy requests.
 
-  NewPipe Extractor — TeamNewPipe (GPLv3)
-  https://github.com/TeamNewPipe/NewPipeExtractor
-  - v3.0'da GERÇEK NewPipe Extractor (master) derlenip
-    gömülüdür: arama ve akış çözümlemesi bu motorla yapılır
-  - YouTube akış URL'lerinin imza (sig) ve n-parametre
-    çözümlemesi (Rhino JavaScript motoruyla) bu motorun
-    özelliğidir — v2'nin video oynamama sorununun çözümü
-  - Bağımlılıklar: jsoup, Rhino, nanojson, protobuf-javalite,
-    jsr305 (hepsi APK içinde)
+NewPipe Extractor - TeamNewPipe (GPLv3)
+https://github.com/TeamNewPipe/NewPipeExtractor
 
-  NewPipe e.V. ve katkıda bulunanlara teşekkürler.
+The bundled extractor handles search and stream resolution, including
+stream URL signatures and n parameters through Rhino. The APK also
+bundles jsoup, Rhino, nanojson, protobuf-javalite, and jsr305.
+Thanks to NewPipe e.V. and the NewPipe contributors.
 
-  Piped (GPLv3/AGPL) — koyulaştırılmış API örnekleri
-  - api.piped.private.coffee (yedek arama/trend/akış kaynağı)
+Piped (GPLv3/AGPL)
+https://github.com/TeamPiped/Piped
 
-TEŞEKKÜRLER
------------
-diekaiju'a, TeamNewPipe topluluğuna ve Piped geliştiricilerine,
-izlemeyi kısıtlamasız ve merkeziyetsiz kılan emekleri için.
+The app can fall back to Piped API instances, including
+api.piped.private.coffee, for search, trends, and stream resolution.
 
-LİSANS DURUMU
--------------
-Gömülü NewPipe Extractor GPLv3 lisanslıdır; bu uygulama da
-GPLv3 ruhunda, credit ve bu not korunarak dağıtılır.
-Uygulamayı kullanmak, kopyalamak ve değiştirmek serbesttir;
-değiştirilmiş sürümlerde bu not ve credit korunmalıdır.
+The server, WebView interface, and local fallback chain were written
+for this project. Keep this notice and the credits when redistributing
+or modifying the app. NewPipe Extractor is distributed under GPLv3.
 
-Sunucu (ServerSocket HTTP + Range/HLS vekil), WebView arayüzü
-ve yerel yedek zincirler (innertube/Piped) bu proje için
-sıfırdan yazılmıştır; akış/arama çözümlemesi gömülü NewPipe
-Extractor motoruyla yapılır.
+Turkish version: docs/tr/LICENSE-NOTICE.txt

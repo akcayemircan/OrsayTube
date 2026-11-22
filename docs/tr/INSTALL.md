@@ -1,66 +1,23 @@
-================================================================
- ORSAYTUBE MOBİL v4.6 — KURULUM VE KULLANIM REHBERİ
-================================================================
+# OrsayTube v4.6 kurulum ve kullanım rehberi
 
-
-BU SÜRÜM NEDİR? (OrsayTube v4.6)
-----------------------------------------------------------------
-v4.6 ile AYNI kod — yalnızca iki görsel değişiklik yapıldı:
-  1) LOGO: eski ikondaki üçgen köşe noktaları ve sağ üstteki beyaz
-     nokta kaldırıldı. Telefon, Android TV ve Samsung widget
-     ikonları artık temiz (koyu zemin + kırmızı oynat üçgeni).
-  2) İSİM: Uygulama adı OrsayTube (etiket, bildirim, arayüz metinleri,
-     widget adı). Teknik tanımlayıcılar (paket adı, imza, sunucu
-     uçları) aynı kaldı.
-İşlevsel HİÇBİR değişiklik yok. Aynı imzayla derlendi — eski
-sürümün ÜSTÜNE kurulur (versionCode 48: hem 4.6'nın hem 4.7'nin
-üstüne geçer, veriler korunur).
-
-NEDEN v4.6? (v4.5 geri bildiriminizin SONUCU)
-----------------------------------------------------------------
-Geri bildiriminiz: "HLS bu TV'de hiç çalışmadı, boşa uğraşmayın —
-TV tarafında MP4 ya da desteklediği biçimle devam edin. Ayrıca TV
-arayüzündeki üç butonun yazıları header ile birlikte kayıyor."
-Üç kök neden bulundu ve giderildi:
-
-  1) TV'DE 720p MP4 (ANA DÜZELTME): YouTube, ANDROID_VR/IOS
-     istemcilerine artık imzasız 720p muxed VERMİYOR (test edildi —
-     yalnızca itag 18 = 360p geliyor). Bu yüzden TV 360p'te
-     kalıyordu. Sunucu v4.6'da WEB_EMBEDDED_PLAYER istemcisinin
-     İMZALI (signatureCipher) 720p biçimini NewPipe'in JS motoruyla
-     (Rhino — gömülü) çözer ve itag 22 (720p MP4) kalite listesine
-     girer. Kalite listesi: 720p MP4 → 360p MP4 → LBRY yedek →
-     HLS (en son, deneysel). Varsayılan = EN İYİ MP4.
-  2) HLS KULLANIMDAN ÇIKARILDI (TV): TV tarayıcınız HLS
-     oynatmıyor (v4.5'te denendi). HLS kaynakları artık TV'de
-     varsayılan DEĞİL — yalnız kalite menüsünde en sonda "bu
-     TV'de çalışmayabilir" notuyla durur. Telefonda (MSE/hls.js
-     var) HLS hâlâ ilk tercih olarak çalışır.
-  3) TV ARAYÜZÜ KAYMASI (üç buton + header): araç çubuğu
-     (#tools) içerik katmanından #app DÜZEYİNE taşındı (kaydırma
-     artık etkilemez); butonlar inline-block yerine float (eski
-     WebKit boşluk düğümleri kaydırıyordu); ölçekleme TEK oranla
-     yapılır ve 1280x720 ekranda hiç transform uygulanmaz (eski
-     WebKit ölçek sonrası metni bayat konumda boyuyordu); sayfa
-     kaydırması anında geri alınır; ızgara geçiş animasyonu
-     kaldırıldı (bayat boya kaynağıydı).
+[English](../../INSTALL.md)
 
 KURULUM (mobil)
 ----------------------------------------------------------------
-1) OrsayTube-Mobil-v4.6.apk dosyasını telefona indirin
+1) telefon APK’sını telefona indirin
 2) v4.5 kuruluysa ÜSTÜNE kurun (aynı imza, veriler korunur)
 3) Dosyaya dokunun → "Bilinmeyen kaynaklardan kurulum" izni verin
-4) Uygulama adı: "OrsayTube Mobil" (v4.6)
+4) Uygulama adı: "OrsayTube" (v4.6)
 
 TELEVİZYON KURULUMU (dört yol)
 ----------------------------------------------------------------
 YOL A — Samsung 2012-2013 Smart TV (Orsay) — PC'den (EN SAĞLAM):
-  1) OrsayTube-TV-Kurulum-Paketi-v1.4.zip'i PC'de açın
+  1) Samsung Orsay kurulum ZIP’ini PC'de açın
   2) İçindeki LOCALTUBETV.zip + widgetlist.xml dosyalarını
      kurucu programınızın (SammyGO vb.) sunacağı klasöre koyun
   3) TV'de Smart Hub → "develop" hesabıyla girin → Gelişme →
      Sunucu IP'si = PC'nizin IP'si → "Kullanıcı uygulamalarını
-     senkronla". Ayrıntılar paketin içindeki KURULUM-OKU.txt'de.
+     senkronla". Ayrıntılar kurulum paketindeki rehberde.
   4) Widget açılınca telefon adresini ister (ör. 192.168.1.5:8080)
      — telefonda OrsayTube açıkken girin.
      NOT: widget v1.4, v4.6 TV arayüzünü (MP4-önce + kayma
@@ -72,8 +29,8 @@ YOL B — Samsung "Gelişme" ile TELEFONDAN: sunucu doğru biçimde
      yalnız 80. porttan sorar; telefon sunucusu 8080'dedir — o
      durumda YOL A'yı kullanın.)
 
-YOL C — Herhangi akıllı TV tarayıcısı (her TV'de çalışır, ÖNERİLEN):
-  1) Telefonda OrsayTube Mobil v4.6'yı açın
+YOL C — Herhangi akıllı TV tarayıcısı (tarayıcısı uyumlu TV’ler):
+  1) Telefonda OrsayTube v4.6'yı açın
   2) TV'nin internet tarayıcısını açın: http://TELEFON-IP:8080
   3) TV tarayıcısı olduğu otomatik algılanır → 10-foot TV
      arayüzü açılır; kumanda ile gezinin.

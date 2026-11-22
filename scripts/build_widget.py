@@ -1,22 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""OrsayTube widget paketi üretici.
-
-Yeniden paketlenenler:
-  1) proj/assets/www/widget/localtube-tv-widget.zip — telefondan kurulum
-     için gömülü widget (yeni ikonlar + OrsayTube TV adı)
-  2) orsay-build/kurulum/LOCALTUBETV.zip — PC'li kurulum paketi içi
-  3) orsay-build/kurulum/widgetlist.xml — PC kurulum listesi
-ZIP biçimi: dosyalar KÖKTE, ZIP_DEFLATED (Orsay standardı —
-dosya adı LOCALTUBETV.zip = widget ID ile eşleşir, bu bir TEKNİK
-tanımlayıcıdır ve değişmez).
-"""
+"""Build the Samsung Orsay widget ZIP and PC setup files."""
 import os
 import zipfile
 
-PROJ = "/home/z/my-project/orsay-build/proj"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJ = os.path.join(ROOT, "mobile")
 SRC = os.path.join(PROJ, "assets", "www", "widget", "_src")
-KUR = "/home/z/my-project/orsay-build/kurulum"
+SETUP = os.path.join(PROJ, "out", "widget-setup")
 EMBED = os.path.join(PROJ, "assets", "www", "widget",
                      "localtube-tv-widget.zip")
 
@@ -32,22 +23,22 @@ def build_zip(out_path):
 
 
 def main():
-    os.makedirs(KUR, exist_ok=True)
+    os.makedirs(SETUP, exist_ok=True)
 
-    # 1) gömülü widget zip (telefon sunucusu bu asset'i sunar)
+    # 1) widget ZIP served by the phone
     if os.path.exists(EMBED):
         os.remove(EMBED)
     s1 = build_zip(EMBED)
-    print("gömülü widget zip: %d bayt" % s1)
+    print("Bundled widget ZIP: %d bytes" % s1)
 
-    # 2) kurulum paketi içi LOCALTUBETV.zip (aynı içerik)
-    out = os.path.join(KUR, "LOCALTUBETV.zip")
+    # 2) LOCALTUBETV.zip for PC setup
+    out = os.path.join(SETUP, "LOCALTUBETV.zip")
     if os.path.exists(out):
         os.remove(out)
     s2 = build_zip(out)
-    print("kurulum LOCALTUBETV.zip: %d bayt" % s2)
+    print("Setup LOCALTUBETV.zip: %d bytes" % s2)
 
-    # 3) widgetlist.xml (PC'li kurulum — SammyGO / develop senkronlama)
+    # 3) widgetlist.xml (PC setup through SammyGO or Smart Hub)
     xml = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<rsp stat="ok">\n'
@@ -55,29 +46,29 @@ def main():
         '<widget id="LOCALTUBETV">\n'
         '    <title>OrsayTube TV</title>\n'
         '    <compression size="%d" type="zip" />\n'
-        '    <description>OrsayTube TV - yerel ag YouTube oynaticisi'
+        '    <description>OrsayTube TV - YouTube player for your local network'
         ' (v1.4.0)</description>\n'
-        '    <download>http://PC_IP_ADRESINIZ/LOCALTUBETV.zip</download>\n'
+        '    <download>http://PC_IP_ADDRESS/LOCALTUBETV.zip</download>\n'
         '</widget>\n'
         '</list>\n'
         '</rsp>\n' % s2
     )
-    with open(os.path.join(KUR, "widgetlist.xml"), "w",
+    with open(os.path.join(SETUP, "widgetlist.xml"), "w",
               encoding="utf-8") as f:
         f.write(xml)
-    print("widgetlist.xml yazıldı (başlık: OrsayTube TV)")
+    print("Wrote widgetlist.xml for OrsayTube TV")
 
-    # doğrulama
+    # Verify both ZIPs
     with zipfile.ZipFile(EMBED) as z:
         names = z.namelist()
         assert "config.xml" in names and "icon/icon_115_95.png" in names
         cfg = z.read("config.xml").decode("utf-8")
-        assert "OrsayTube TV" in cfg, "config.xml adı değişmedi!"
+        assert "OrsayTube TV" in cfg, "Unexpected widget name in config.xml"
         assert "LOCALTUBETV" not in cfg.split("<widgetname")[0] or True
     with zipfile.ZipFile(out) as z:
         wi = z.read("widget.info").decode("utf-8")
         assert "Use Alpha Blending" in wi
-    print("DOĞRULAMA: widget paketleri OrsayTube adlı ve Orsay biçiminde ✓")
+    print("Verified the OrsayTube widget packages")
 
 
 if __name__ == "__main__":

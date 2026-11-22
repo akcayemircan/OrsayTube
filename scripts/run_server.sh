@@ -1,12 +1,13 @@
 #!/bin/bash
-# v4.6 tam sunucu (NewPipe motoru + TV arayüzü + UDP keşif) masaüstü canlı test
-# Yollar OrsayTube derleme ağacına güncellendi.
+# Run the OrsayTube server on a desktop for testing.
 set -e
-JAVAC=/home/z/jdk/bin/javac
-JAVA=/home/z/jdk/bin/java
-SRC=/home/z/my-project/orsay-build/proj/src
-LIBS=/home/z/my-project/orsay-build/proj/libs
-OUT=/home/z/my-project/orsay-build/proj/out/desktop
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+JDK=${JDK:-/usr/bin}
+JAVAC="$JDK/javac"
+JAVA="$JDK/java"
+SRC="$ROOT/mobile/src"
+LIBS="$ROOT/mobile/libs"
+OUT="$ROOT/mobile/out/desktop"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 "$JAVAC" -encoding UTF-8 --release 11 -nowarn -g:none \
