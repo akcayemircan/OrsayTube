@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the OrsayTube v4.6 Android phone APK.
+# Build the OrsayTube v4.7 Android phone APK.
 set -e
 
 SDK=${SDK:-/home/z/android-sdk}
@@ -11,7 +11,7 @@ R8=${R8:-/home/z/my-project/r8.jar}
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PROJ="$ROOT/mobile"
 LIBS="$PROJ/libs"
-OUT="$PROJ/out/apk46"
+OUT="$PROJ/out/apk47"
 SRC="$PROJ/src/com/localtube/mobil"
 
 # Keep the bundled filename so the phone server can serve it to TVs.
@@ -34,7 +34,7 @@ echo "[2/8] aapt2 link (base APK and assets)"
   -I "$PLAT" \
   --manifest "$PROJ/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 33 \
-  --version-code 48 --version-name 4.6 \
+  --version-code 49 --version-name 4.7 \
   -A "$PROJ/assets" \
   "$OUT/res.zip"
 
@@ -79,22 +79,22 @@ echo "[6/8] sign and verify"
   --ks-key-alias localtube \
   --ks-pass pass:localtubemobil2024 \
   --key-pass pass:localtubemobil2024 \
-  --out "$OUT/OrsayTube-Mobile-v4.6.apk" \
+  --out "$OUT/OrsayTube-Mobile-v4.7.apk" \
   "$OUT/aligned.apk"
 
-"$BT/apksigner" verify --print-certs "$OUT/OrsayTube-Mobile-v4.6.apk" | head -4
+"$BT/apksigner" verify --print-certs "$OUT/OrsayTube-Mobile-v4.7.apk" | head -4
 
 echo "[7/8] verify the APK"
-"$BT/aapt2" dump badging "$OUT/OrsayTube-Mobile-v4.6.apk" | head -3
+"$BT/aapt2" dump badging "$OUT/OrsayTube-Mobile-v4.7.apk" | head -3
 echo "--- bundled assets (TV APK + widget + TV interface) ---"
-unzip -l "$OUT/OrsayTube-Mobile-v4.6.apk" | grep -E "localtube-tv.apk|localtube-tv-widget.zip|tv.html|tv.css|tv.js" | head -6
+unzip -l "$OUT/OrsayTube-Mobile-v4.7.apk" | grep -E "localtube-tv.apk|localtube-tv-widget.zip|tv.html|tv.css|tv.js" | head -6
 echo "--- check webEnrich in DEX ---"
 "$BT/dexdump" "$OUT"/dex/classes*.dex 2>/dev/null | grep -c "webEnrich" || echo "ERROR: webEnrich is missing from DEX"
 
 echo "--- check the app name in DEX and assets ---"
 "$BT/dexdump" "$OUT"/dex/classes*.dex 2>/dev/null | grep -o "OrsayTube Mobil" | head -2
-unzip -p "$OUT/OrsayTube-Mobile-v4.6.apk" assets/www/index.html | grep -o "OrsayTube" | head -2
-unzip -p "$OUT/OrsayTube-Mobile-v4.6.apk" assets/www/widget/localtube-tv-widget.zip > /tmp/w.zip && unzip -p /tmp/w.zip config.xml | grep -o "OrsayTube TV" | head -1
+unzip -p "$OUT/OrsayTube-Mobile-v4.7.apk" assets/www/index.html | grep -o "OrsayTube" | head -2
+unzip -p "$OUT/OrsayTube-Mobile-v4.7.apk" assets/www/widget/localtube-tv-widget.zip > /tmp/w.zip && unzip -p /tmp/w.zip config.xml | grep -o "OrsayTube TV" | head -1
 
-ls -la "$OUT/OrsayTube-Mobile-v4.6.apk"
-echo "Mobile APK: $OUT/OrsayTube-Mobile-v4.6.apk"
+ls -la "$OUT/OrsayTube-Mobile-v4.7.apk"
+echo "Mobile APK: $OUT/OrsayTube-Mobile-v4.7.apk"

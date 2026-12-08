@@ -4,8 +4,8 @@
   "description": "Watch YouTube through the OrsayTube server on your phone.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f0f0f",
-  "theme_color": "#0f0f0f",
+  "background_color": "#0A1832",
+  "theme_color": "#0A1832",
   "icons": [
     {
       "src": "/img/icon-512.png",

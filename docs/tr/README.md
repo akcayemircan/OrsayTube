@@ -22,7 +22,7 @@ Dosyaları [son sürüm sayfasından](../../../../releases/latest) indirebilirsi
 3. TV tarayıcısında telefonda görünen adresi aç. Örneğin `http://192.168.1.5:8080`.
 4. Samsung Orsay widget’ını kurmak için [kurulum rehberindeki](INSTALL.md) Smart Hub adımlarını izle.
 
-v4.6’da uygulama adı ve ikonlar güncellendi. Telefon APK’sı aynı anahtarla imzalandığı için önceki sürümün üzerine kurulabilir ve verilerin korunur.
+v4.7, A.U sarısını ve lacivertini telefon uygulamasına, Android TV simgesine ve Samsung Orsay widget’ına getirir. Telefon APK’sını aynı paket kimliği ve imza ile önceki sürümün üzerine kurabilirsin.
 
 ## Nasıl çalışır?
 
