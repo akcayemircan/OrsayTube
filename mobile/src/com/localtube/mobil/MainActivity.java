@@ -46,8 +46,8 @@ public class MainActivity extends Activity {
 
         Window w = getWindow();
         try {
-            w.setStatusBarColor(Color.parseColor("#0f0f0f"));
-            w.setNavigationBarColor(Color.parseColor("#0f0f0f"));
+            w.setStatusBarColor(Color.parseColor("#0A1832"));
+            w.setNavigationBarColor(Color.parseColor("#0A1832"));
         } catch (Throwable ignored) {
         }
 
@@ -60,7 +60,7 @@ public class MainActivity extends Activity {
 
         /* 2) WebView → yerel sunucu */
         web = new WebView(this);
-        web.setBackgroundColor(0xFF0F0F0F);
+        web.setBackgroundColor(0xFF0A1832);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -326,7 +326,7 @@ final class AppWebViewClient extends WebViewClient {
             if (Build.VERSION.SDK_INT >= 21) {
                 /* durum çubuğu rengini sayfadan senkronla */
                 view.evaluateJavascript(
-                        "window.__ltTheme && window.__ltTheme('#0f0f0f');", null);
+                        "window.__ltTheme && window.__ltTheme('#0A1832');", null);
             }
         } catch (Throwable ignored) {
         }
