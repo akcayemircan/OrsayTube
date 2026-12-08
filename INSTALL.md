@@ -1,12 +1,12 @@
-# Install OrsayTube v4.6
+# Install OrsayTube v4.7
 
 [Türkçe](docs/tr/INSTALL.md)
 
-Download the APKs and setup files from the [v4.6 release](https://github.com/Emircan56/OrsayTube/releases/tag/v4.6). Connect the phone and TV to the same network.
+Download the APKs and setup files from the [latest release](../../releases/latest). Connect the phone and TV to the same network.
 
 ## Android phone
 
-Install the mobile APK and open OrsayTube. Android may ask you to allow app installs from the browser or file manager you used to open it. The APK is signed with the same key as the previous version, so an in-place update keeps your app data. v4.6 has a version code of 48.
+Install the mobile APK and open OrsayTube. Android may ask you to allow app installs from the browser or file manager you used to open it. The APK is signed with the same key as the previous version, so an in-place update keeps your app data. v4.7 has a version code of 49.
 
 Keep the phone server running while the TV is connected. Use the address shown in the phone app in the steps below.
 

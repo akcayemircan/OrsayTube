@@ -1,4 +1,4 @@
-# OrsayTube v4.6 kurulum ve kullanım rehberi
+# OrsayTube v4.7 kurulum ve kullanım rehberi
 
 [English](../../INSTALL.md)
 
@@ -7,7 +7,7 @@ KURULUM (mobil)
 1) telefon APK’sını telefona indirin
 2) v4.5 kuruluysa ÜSTÜNE kurun (aynı imza, veriler korunur)
 3) Dosyaya dokunun → "Bilinmeyen kaynaklardan kurulum" izni verin
-4) Uygulama adı: "OrsayTube" (v4.6)
+4) Uygulama adı: "OrsayTube" (v4.7)
 
 TELEVİZYON KURULUMU (dört yol)
 ----------------------------------------------------------------
@@ -20,7 +20,7 @@ YOL A — Samsung 2012-2013 Smart TV (Orsay) — PC'den (EN SAĞLAM):
      senkronla". Ayrıntılar kurulum paketindeki rehberde.
   4) Widget açılınca telefon adresini ister (ör. 192.168.1.5:8080)
      — telefonda OrsayTube açıkken girin.
-     NOT: widget v1.4, v4.6 TV arayüzünü (MP4-önce + kayma
+     NOT: widget v1.4, v4.7 TV arayüzünü (MP4-önce + kayma
      düzeltmeleri) içerir.
 
 YOL B — Samsung "Gelişme" ile TELEFONDAN: sunucu doğru biçimde
@@ -30,7 +30,7 @@ YOL B — Samsung "Gelişme" ile TELEFONDAN: sunucu doğru biçimde
      durumda YOL A'yı kullanın.)
 
 YOL C — Herhangi akıllı TV tarayıcısı (tarayıcısı uyumlu TV’ler):
-  1) Telefonda OrsayTube v4.6'yı açın
+  1) Telefonda OrsayTube v4.7'yi açın
   2) TV'nin internet tarayıcısını açın: http://TELEFON-IP:8080
   3) TV tarayıcısı olduğu otomatik algılanır → 10-foot TV
      arayüzü açılır; kumanda ile gezinin.
@@ -41,7 +41,7 @@ YOL C — Herhangi akıllı TV tarayıcısı (tarayıcısı uyumlu TV’ler):
 
 YOL D — Android TV / Google TV (APK ile):
   1) TV'nin tarayıcısından indirin: http://TELEFON-IP:8080/localtube-tv.apk
-     (OrsayTube TV 1.3 — arayüzü sunucudan alır, v4.6 otomatik)
+     (OrsayTube TV 1.3 — arayüzü sunucudan alır, v4.7 otomatik)
   2) İnen APK'yı TV'de açın → "bilinmeyen kaynaklar"a izin verin
   3) OrsayTube TV uygulaması telefonu aynı Wi-Fi'de otomatik bulur
      (UDP keşif); bulamazsa telefon IP'sini elle girin.
@@ -93,6 +93,6 @@ API'leriyle). Trendler: 4 canlı kiosk paralel. Mimari ilhamı:
 diekaiju/localtube (GPLv3). Yedek zincir: innertube
 (ANDROID_VR + IOS 21.03.2) → Piped örnekleri.
 TV APK: Android TV WebView istemcisi (v1.3, arayüz sunucudan).
-Samsung widget: Orsay tek dosya paketi (v1.4 — v4.6 arayüzü).
+Samsung widget: Orsay tek dosya paketi (v1.4 — v4.7 arayüzü).
 Tüm iletişim yerel ağda kalır; YouTube'a istekler telefonun
 kendi IP'sinden gider (NewPipe uygulamasının modeli).

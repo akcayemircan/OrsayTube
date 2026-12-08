@@ -22,7 +22,7 @@ Get the files from the [latest release](../../releases/latest).
 3. In a TV browser, open the address shown on the phone, for example `http://192.168.1.5:8080`.
 4. For the Samsung Orsay widget, follow the Smart Hub setup in the [installation guide](INSTALL.md).
 
-v4.6 updates the app icons and display name. The mobile APK uses the same signing key, so you can install it over the previous version and keep your data.
+v4.7 brings the A.U yellow and navy theme to the phone app, Android TV launcher and Samsung Orsay widget. The mobile APK uses the same package ID and signing key as v4.6, so you can install it over your existing app.
 
 ## How it works
 
