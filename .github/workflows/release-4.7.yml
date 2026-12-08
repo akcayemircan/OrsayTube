@@ -9,17 +9,24 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
       - name: Build and verify mobile update
         run: |
-          sdkmanager "platforms;android-33" "build-tools;34.0.0"
           mkdir -p "$RUNNER_TEMP/sdk"
-          ln -s "$ANDROID_HOME/platforms/android-33" "$RUNNER_TEMP/sdk/android-13"
-          ln -s "$ANDROID_HOME/build-tools/34.0.0" "$RUNNER_TEMP/sdk/android-14"
+          curl -fsSL --retry 3 https://dl.google.com/android/repository/platform-33-ext3_r03.zip -o "$RUNNER_TEMP/pl.zip"
+          echo "b32b10f787867987f03ae8e101d217e053a9065b7136379fb353b388379aed1d  $RUNNER_TEMP/pl.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/pl.zip" -d "$RUNNER_TEMP/sdk"
+          curl -fsSL --retry 3 https://dl.google.com/android/repository/build-tools_r34-linux.zip -o "$RUNNER_TEMP/bt.zip"
+          echo "e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  $RUNNER_TEMP/bt.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/bt.zip" -d "$RUNNER_TEMP/sdk"
           curl -fsSL --retry 3 https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.5.35/r8-8.5.35.jar -o "$RUNNER_TEMP/r8.jar"
           echo "4733945987ee0a840fafc34080b135259e01678412e07212b23f706334290294  $RUNNER_TEMP/r8.jar" | sha256sum -c -
-          SDK="$RUNNER_TEMP/sdk" JDK="$JAVA_HOME_17_X64/bin" R8="$RUNNER_TEMP/r8.jar" bash scripts/build_apk_orsaytube.sh
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs mobile/out/apk47/OrsayTube-Mobile-v4.7.apk | grep -F cce11bd7cb68eacfdf942953b6a3ce27197c5029eb06be22a70162404128504c
+          SDK="$RUNNER_TEMP/sdk" JDK="$JAVA_HOME/bin" R8="$RUNNER_TEMP/r8.jar" bash scripts/build_apk_orsaytube.sh
+          "$RUNNER_TEMP/sdk/android-14/apksigner" verify --print-certs mobile/out/apk47/OrsayTube-Mobile-v4.7.apk | grep -F cce11bd7cb68eacfdf942953b6a3ce27197c5029eb06be22a70162404128504c
       - name: Package phone and TV downloads
         env:
           GH_TOKEN: ${{ github.token }}
